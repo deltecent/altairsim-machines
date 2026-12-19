@@ -2,7 +2,7 @@
 # Six Vector Graphic machines with the Micropolis Disk Controller. Each one boots from the
 # Vector Graphic Monitor when B is typed.
 #
-# The four vgmz machines have a serial console. Each test checks the banner that the disk prints,
+# The four Vector MZ machines have a serial console. Each test checks the banner that the disk prints,
 # and the prompt. The CP/M machines also read the directory: `A: SYSGEN   COM` is a directory
 # entry that only the disk holds.
 #
