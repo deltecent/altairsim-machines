@@ -12,7 +12,7 @@
 # THE PATHS ARE RELATIVE TO THIS FILE, so the folder runs wherever it is copied to.
 #
 # THE MACHINE is the built-in `default` Altair (8080, front panel, 88-2SIO console at 10,
-# 56K of RAM) with two changes:
+# 64K of RAM) with two changes:
 #
 #   - cpu0    runs at 2 MHz. MICROPLAY makes each note with a timed loop, and Newtech timed
 #             the loop for an 8080 at 2 MHz. The board plays nothing at full speed

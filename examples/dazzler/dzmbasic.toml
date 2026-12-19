@@ -12,7 +12,7 @@
 # THE PATHS ARE RELATIVE TO THIS FILE, so the folder boots wherever it is copied to.
 #
 # THE MACHINE is the built-in `default` Altair (front panel, 88-2SIO console at 10, 88-DCDD at
-# 08, 56K of RAM, the DBL boot PROM at FF00) with two changes:
+# 08, 64K of RAM, the DBL boot PROM at FF00) with two changes:
 #
 #   - cpu0  is a Z80. DZMBASIC's graphics library uses Z80 instructions. On an 8080 the first
 #           DZOP "I" runs into an opcode the 8080 does not have and the machine warm-boots

@@ -11,7 +11,7 @@
 # you do not get the rest of the repository.
 #
 # THIS FILE IS A DELTA. `base = "default"` brings the CP/M Altair -- front panel, 8080,
-# 88-2SIO console at 0x10, 88-DCDD at 0x08 with four empty drives, 56K of RAM, DBL boot
+# 88-2SIO console at 0x10, 88-DCDD at 0x08 with four empty drives, 64K of RAM, DBL boot
 # PROM at FF00. This file adds two things the default has not got: the MITS Tapes disk in
 # drive 0, and an 88-ACR at port 006 so the tapes on that disk have somewhere to go.
 #
@@ -23,8 +23,8 @@
 # machines. See README.md for the full workflow; `TYPE CONTENTS.TXT` at the A> prompt is the
 # disk's own annotated tape list.
 #
-# THE DISK IS A 48K MITS CP/M 2.2. It boots fine in this 56K machine -- an image asks only
-# that the machine have AT LEAST the RAM it was built for, and 56 > 48 (the 8K above the
+# THE DISK IS A 48K MITS CP/M 2.2. It boots fine in this 64K machine -- an image asks only
+# that the machine have AT LEAST the RAM it was built for, and 64 > 48 (the 16K above the
 # BIOS just goes unused).
 #
 # THE HOST BRIDGE IS ALREADY HERE. `base = "default"` brings an 88-hostbridge (`hb0`, port

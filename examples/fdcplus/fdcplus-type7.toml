@@ -11,7 +11,7 @@
 # a time, and writes changed tracks back. Mount a bootable 8" CP/M image (../cadzilla/'s
 # cpm22b23-56k-drawdemo.dsk will do) in the server's drive 0 BEFORE you start this machine.
 #
-# THIS FILE IS A DELTA. `base = "default"` brings the 56K Altair with the 2SIO console and the DBL
+# THIS FILE IS A DELTA. `base = "default"` brings the 64K Altair with the 2SIO console and the DBL
 # boot PROM at FF00. This file swaps its 88-DCDD for the FDC+, gives the processor a 10 MHz
 # crystal, and names the serial port. Set the port (below) and it is ready.
 

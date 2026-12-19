@@ -18,7 +18,7 @@
 # starts from is also the folder that R and W use on the host.
 #
 # This file is a delta. `base = "default"` brings the machine: the front panel, an 8080, an
-# 88-2SIO console at 10h, an 88-DCDD at 08h with four empty drives, 56K of RAM, the DBL boot
+# 88-2SIO console at 10h, an 88-DCDD at 08h with four empty drives, 64K of RAM, the DBL boot
 # PROM at FF00 and the host bridge at B0h. This file adds the floppy in drive 0 and nothing
 # else.
 #
@@ -31,7 +31,7 @@
 # XMODEM padding on the end. The board probes the image as `8in` anyway, so this file has no
 # `media` key.
 #
-# CP/M 2.2b has 56K of RAM here, which is what the base machine has. Do not change the memory.
+# This CP/M 2.2b is a 56K build. It uses 0000-DFFF of the 64K of RAM in the base machine.
 
 #> MUSIC3 build machine: CP/M 2.2b with M80 and L80, in drive A.
 #> At the A> prompt, type R MUSIC3.ASM and R MUSIC3.SUB, then SUBMIT MUSIC3.

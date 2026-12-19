@@ -24,19 +24,6 @@ startup = ["RUN FF00"]
 id       = "cpu0"
 clock_hz = 2000000
 
-# MP/M II needs RAM to FEFFh: GENSYS put the top of the OS at page FE. The DBL PROM
-# stays at FF00.
-[[board]]
-id = "mem0"
-  [[board.region]]
-  type = "ram"
-  at   = 0000
-  size = 0xFF00
-  [[board.region]]
-  type  = "rom"
-  at    = FF00
-  mount = "builtin:dbl"
-
 [[board]]
 id = "dsk0"
   [[board.drive]]

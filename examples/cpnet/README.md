@@ -130,7 +130,7 @@ The line runs at 9600 baud. In this check, `DIR B:` took about 9 s. The copy of 
 
 The line is a `socket:` endpoint, because it passes each byte unchanged. Both machines run the
 processor at 2 MHz, because the timeouts of NETWRKIF and SNIOS are instruction loops. The
-server also has an 88-VI/RTC and RAM to FEFFh. Start one of the two servers, not both.
+server also has an 88-VI/RTC, and it needs RAM to FEFFh. Start one of the two servers, not both.
 
 The server has one console, on 2SIO port A, and one user segment, 0000h–67FFh. `MPMSTAT` on
 the server shows the two network processes. `NtwrkIP0` waits for port B, and `SERVR0PR` waits
@@ -184,7 +184,7 @@ The disks of this folder also run on two real Altairs. Write each `.DSK` image t
 
 | Machine | Boards |
 |---|---|
-| Server | An 8080 at 2 MHz. RAM from 0000h to FEFFh, and the DBL PROM at FF00h. An 88-DCDD with one drive. An 88-2SIO at ports 10h–13h. An 88-VI/RTC at port FEh. |
+| Server | An 8080 at 2 MHz. RAM from 0000h to at least FEFFh, and the DBL PROM at FF00h. An 88-DCDD with one drive. An 88-2SIO at ports 10h–13h. An 88-VI/RTC at port FEh. |
 | Requester | An 8080 at 2 MHz. RAM from 0000h to at least DFFFh, for the 56K CP/M, and the DBL PROM at FF00h. An 88-DCDD with one drive. An 88-2SIO at ports 10h–13h. |
 
 1. Connect the console terminal of each machine to its 2SIO port A.
