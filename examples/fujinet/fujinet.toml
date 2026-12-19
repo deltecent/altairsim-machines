@@ -40,7 +40,7 @@
 # CP/M writes to these disks and there is no undo. Copy an image first if it matters.
 #
 # THIS FILE CHANGES the `default` machine (`base = "default"`): front panel, 8080, 88-2SIO at
-# 10H, 88-DCDD at 08H, 56K of RAM, and the DBL boot PROM at FF00. This file adds the floppies,
+# 10H, 88-DCDD at 08H, 64K of RAM, and the DBL boot PROM at FF00. This file adds the floppies,
 # the FujiNet on channel B, and the real 2 MHz crystal.
 
 #> 56K CP/M 2.2b with a FujiNet RS232 on 88-2SIO channel B (port 12H), booting from drive A.

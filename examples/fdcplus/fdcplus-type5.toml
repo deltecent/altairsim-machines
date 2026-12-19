@@ -8,7 +8,7 @@
 # floppy (or an 8" DSDD drive) in a format of his own, one 10,240-byte sector per track on both
 # sides -- 1,525,760 bytes, five times an Altair floppy. MOVCPM, COPY, PCGET and PCPUT are on it.
 #
-# THIS FILE IS A DELTA. `base = "default"` brings the 56K Altair with the 2SIO console and the DBL
+# THIS FILE IS A DELTA. `base = "default"` brings the 64K Altair with the 2SIO console and the DBL
 # boot PROM at FF00. This file swaps its 88-DCDD for an FDC+ with its Drive Type switches at 5,
 # and puts the disk in drive 0.
 

@@ -83,7 +83,7 @@ altairsim fujinet.toml --set "sio0:b connect=socket:localhost:1985"
 | Part | Setting |
 |---|---|
 | Processor | 8080, 2 MHz |
-| Memory | 56K of RAM |
+| Memory | 64K of RAM |
 | Console | 88-2SIO channel A, ports 10H and 11H |
 | FujiNet | 88-2SIO channel B, ports 12H and 13H, 76800 baud |
 | Drive A | `FUJINET.DSK`, CP/M 2.2b and the FujiNet tools |

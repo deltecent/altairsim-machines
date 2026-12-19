@@ -39,7 +39,7 @@
 # the folder be copied somewhere else and still boot.
 #
 # THIS FILE IS A DELTA. `base = "default"` brings the whole machine -- front panel, 8080,
-# 88-2SIO console at 0x10, 88-DCDD at 0x08 with four drives, 56K of RAM and the DBL boot
+# 88-2SIO console at 0x10, 88-DCDD at 0x08 with four drives, 64K of RAM and the DBL boot
 # PROM at FF00. That IS the disk Altair; all this file adds is the floppy in drive 0.
 #
 # THERE IS NO UNDO ON THIS DISK. It is tracked, so a clone can `git checkout` it back --

@@ -11,7 +11,7 @@
 # THE PATHS ARE RELATIVE TO THIS FILE, so the folder boots wherever it is copied to.
 #
 # THE MACHINE is the built-in `default` Altair (front panel, 88-2SIO console at 10, 88-DCDD at
-# 08, 56K of RAM, the DBL boot PROM at FF00) with three changes:
+# 08, 64K of RAM, the DBL boot PROM at FF00) with three changes:
 #
 #   - cpu0  is a Z80 at 2 MHz. A Z80 runs 8080 guests unchanged. The crystal gives the games
 #           a fixed speed, and the D+7A speakers play only when the machine has a crystal.

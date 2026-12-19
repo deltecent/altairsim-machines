@@ -105,7 +105,7 @@ then. At the monitor, `MOUNT dsk0:drive0` changes the disk in A:.
 | Board | Change |
 |---|---|
 | `cpu0` | No change: the processor runs flat out. The RTC keeps real time at every processor speed. For the 2 MHz clock of a real Altair, remove the `#` from the three `cpu0` lines in `mpm2.toml`, or type `SET cpu0 clock_hz=2000000` at the monitor. The 88-DCDD code counts cycles, so the disks work at 2 MHz or flat out only. |
-| `mem0` | RAM to FEFFh. The DBL boot PROM stays at FF00h. |
+| `mem0` | No change: 64K of RAM. MP/M II needs RAM to FEFFh. The DBL boot PROM is on its own board, `prom0`, at FF00h. |
 | `dsk0` | `MPM2.DSK` in drive 0 (A:), `MPMII_1.DSK` in drive 1 (B:) and `MPMII_2.DSK` in drive 2 (C:). Drive 3 (D:) is empty. |
 | `sio0` | Port B connected to `telnet:8820`, for console 1. |
 | `vi0` | An 88-VI/RTC. The RTC counts the 60 Hz line, divides by 1, and interrupts on VI5. |
