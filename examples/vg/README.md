@@ -12,9 +12,8 @@ A>DIR
 ```
 
 These machines are **Vector Graphic** computers with the Vector Graphic **Micropolis Disk
-Controller** and 5.25″ Micropolis drives. Each machine has a Z80 processor. Four machines start
-from the built-in `vgmz` machine, a Vector Graphic MZ with a serial console. Two machines start
-from the built-in `vg3vip` machine, a Vector 3 VIP with a **Flashwriter II** video board.
+Controller** and 5.25″ Micropolis drives. Each machine has a Z80 processor. Four machine files
+describe a Vector Graphic MZ with a serial console. Two machine files start from the built-in `vg3vip` machine, a Vector 3 VIP with a **Flashwriter II** video board.
 
 The machines run **CP/M 1.4** and **CP/M 2.2** from Lifeboat Associates, the **CP/M 2.20A** of
 Vector Graphic, and **MDOS 3.0** and **MDOS 4.0**, the disk operating system of Micropolis.
@@ -38,10 +37,10 @@ Press `Ctrl-E` to go back to the monitor at any time. Type `RUN` to continue. CP
 
 | File | What it is |
 |---|---|
-| `cpm14-lifeboat.toml` | **Lifeboat CP/M 1.4** for a 46K system. `base = "vgmz"`: 48K of RAM, Monitor 2.0C at `C000` and the controller at `D800`. Prompt `*`. |
-| `cpm22-lifeboat-56k.toml` | **Lifeboat CP/M 2.2** (2.20B) for a 56K system. `base = "vgmz"`, changed to a 56K MZ: 56K of RAM, Monitor 4.0c at `E000`, the controller at `F800` and a **Bitstreamer II** console at ports `02` and `03`. Prompt `Mon>`. |
-| `mdos30.toml` | **Micropolis MDOS 3.0**. `base = "vgmz"`. Prompt `*`. |
-| `mdos40.toml` | **Micropolis MDOS 4.0**. `base = "vgmz"`. Prompt `*`. |
+| `cpm14-lifeboat.toml` | **Lifeboat CP/M 1.4** for a 46K system. The file holds the whole machine: 48K of RAM, Monitor 2.0C at `C000` and the controller at `D800`. Prompt `*`. |
+| `cpm22-lifeboat-56k.toml` | **Lifeboat CP/M 2.2** (2.20B) for a 56K system. The file holds the whole machine, a 56K MZ: 56K of RAM, Monitor 4.0c at `E000`, the controller at `F800` and a **Bitstreamer II** console at ports `02` and `03`. Prompt `Mon>`. |
+| `mdos30.toml` | **Micropolis MDOS 3.0**. The file holds the whole machine. Prompt `*`. |
+| `mdos40.toml` | **Micropolis MDOS 4.0**. The file holds the whole machine. Prompt `*`. |
 | `cpm22-56k.toml` | **Vector Graphic CP/M 2.20A** for a 56K system. `base = "vg3vip"`: a ZCB processor board with Monitor 4.1, 56K of RAM and a Flashwriter II console. Prompt `Mon>`, on the video screen. |
 | `mdos40-56k.toml` | **Micropolis MDOS 4.0** for a 56K system. `base = "vg3vip"`. Prompt `Mon>`, on the video screen. |
 | `CPM14-LIFEBOAT-VGMZ-46K.DSK` | The Lifeboat CP/M 1.4 system disk. |

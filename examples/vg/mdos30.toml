@@ -1,15 +1,57 @@
-# Micropolis MDOS 3.0 on the built-in vgmz machine, with MDOS30-VGMZ-48K.DSK in drive 0.
+# Micropolis MDOS 3.0 on a Vector Graphic MZ, with MDOS30-VGMZ-48K.DSK in drive 0.
 #
 #     altairsim mdos30.toml
 #     *                          <- the Monitor 2.0C prompt; press B to boot drive 0
+#
+# The Vector Graphic MZ has a Z80 processor, 48K of RAM, two Micropolis drives and a serial
+# console. The boards are from the Vector Graphic 1979 hardware brochure. The brochure names no
+# Monitor. Monitor 2.0C is a near relative of the 2.1C that the PROM sheet lists for this machine.
 
 [machine]
 name    = "mdos30"
-base    = "vgmz"
+startup = ["RUN C000"]        # the stand-in below has no jump on reset
 
 [[board]]
-id = "mdc0"
+type     = "z80"
+id       = "cpu0"
+clock_hz = 4000000
+
+# THE CONSOLE. The Monitor uses ports 02 and 03: serial data and status at base + 2.
+[[board]]
+type = "vgbs"
+id   = "bs0"
+port = 00
+
+  [board.unit.serial]
+  connect = "console"
+
+# THE DISK CONTROLLER. D800 follows Vector's rule for 48K machines. The brochure gives no address.
+[[board]]
+type = "vgmdc"
+id   = "mdc0"
+base = D800
 
   [[board.drive]]
   unit  = 0
   mount = "MDOS30-VGMZ-48K.DSK"
+
+# MEMORY. A stand-in for the 48K RAM board and the 12K PROM/RAM board.
+[[board]]
+type = "memory"
+id   = "mem0"
+fill = "random"
+
+  [[board.region]]
+  type = "ram"
+  at   = 0000
+  size = "48K"
+
+  [[board.region]]
+  type  = "rom"
+  at    = C000
+  mount = "builtin:vgmon20c"
+
+  [[board.region]]
+  type = "ram"
+  at   = CC00
+  size = "1K"
