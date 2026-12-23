@@ -1,0 +1,63 @@
+# CompuPro CP/M 2.2LD on a Disk 1A, a System Support 1 and a 4 MHz Z80, booting
+# CCPM22LD.DSK.
+#
+#     altairsim ccpm22ld.toml
+#     -> 64K CP/M 2.2LD
+#        A>
+#
+# CCPM22LD.DSK is an 8" single sided, double density disk (625,920 bytes). Track 0 is
+# single density, 26 sectors of 128 bytes. Tracks 1-76 are double density, 8 sectors of
+# 1024 bytes. The disk has PIP, ED, ASM, DDT, LOAD, STAT, SYSGEN, MOVCPM, FORMAT, the
+# CompuPro utilities and the CompuPro CBIOS sources (GBCBIOS*.ASM). The CPML*.COM and
+# CPMLD*.COM files are the CP/M systems for the different controllers.
+#
+# THE CONSOLE is the System Support 1 serial channel (2651 at 5C-5F).
+#
+# THE DISK 1A at its standard base of C0H. Its boot EPROM answers at 0000. Boot routine 0
+# reads track 0 and passes the position of switch S3-1 to the BIOS. This disk does not
+# boot on a Disk 1.
+#
+# THE PROCESSOR runs at 4 MHz. `SET cpu0 clock_hz=0` runs it flat out, which makes a large
+# assembly much faster.
+
+[machine]
+name    = "ccpm22ld"
+startup = ["RUN 0"]
+
+[[board]]
+type     = "z80"
+id       = "cpu0"
+clock_hz = 4000000
+
+[[board]]
+type = "ss1"
+id   = "ss1"
+base = 50
+  [board.unit.serial]
+  connect = "console"
+
+[console]
+strip7out = true
+bsdel     = "bs"
+
+# The Disk 1A at its standard base of C0H. Its boot EPROM answers at 0000.
+[[board]]
+type = "disk1a"
+id   = "fd0"
+port = C0
+
+  [[board.drive]]
+  unit  = 0
+  mount = "CCPM22LD.DSK"
+
+# 64K of RAM. The boot EPROM shadows 0000-01FF on reads only.
+[[board]]
+type           = "memory"
+id             = "mem0"
+fill           = "random"
+honors_phantom = "read"
+
+  [[board.region]]
+  type = "ram"
+  at   = 0000
+  size = "64K"

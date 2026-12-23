@@ -1,0 +1,73 @@
+# CompuPro CP/M 2.2K (32K) on a Disk 1, an Interfacer I console and a System
+# Support 1, booting CCPM22K.DSK.
+#
+#     altairsim ccpm22k.toml
+#     -> CompuPro Systems 32K CP/M 2.2K
+#        A>
+#
+# CCPM22K.DSK is CCPM22K.IMD converted with `imdu CCPM22K.IMD CCPM22K.DSK /B`.
+# It is an 8" single sided disk. Track 0 is single density, 26 x 128. Tracks 1-76 are
+# double density, 26 x 256 (509,184 bytes). The Disk 1 probes this size.
+#
+# THE DISK 1 at C0-C3. Its boot EPROM (routine 4, the default) answers reads at
+# 0000-00FF, loads sectors 1-4 of track 0 by DMA and runs them.
+#
+# THE CONSOLE is UART 0 of an Interfacer I at 00-01.
+#
+# THE SYSTEM SUPPORT 1 at 50-5F is the clock board. Its serial channel is not
+# connected.
+
+[machine]
+name    = "ccpm22k"
+startup = ["RUN 0"]
+
+[[board]]
+type     = "8080"
+id       = "cpu0"
+clock_hz = 2000000
+
+[[board]]
+type = "gsio"
+id   = "if1"
+
+  [board.unit.a]
+  profile = "compupro-if2"
+  connect = "console"
+
+  [board.unit.b]
+  data_port     = 02
+  status_port   = 03
+  dav           = 1
+  tbmt          = 0
+  inverter_gate = false
+
+[console]
+strip7out = true
+bsdel     = "bs"
+
+[[board]]
+type = "ss1"
+id   = "ss1"
+base = 50
+
+[[board]]
+type = "disk1"
+id   = "fd0"
+port = C0
+
+  [[board.drive]]
+  unit  = 0
+  mount = "CCPM22K.DSK"
+
+# 32K of RAM. The boot EPROM shadows 0000-00FF on reads only.
+[[board]]
+type           = "memory"
+id             = "mem0"
+fill           = "random"
+honors_phantom = "read"
+
+  [[board.region]]
+  type = "ram"
+  at   = 0000
+  size = "32K"
+

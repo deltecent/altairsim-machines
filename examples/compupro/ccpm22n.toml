@@ -1,0 +1,89 @@
+# CompuPro CP/M 2.2N (64K) on a Disk 1, an Interfacer I console and a System
+# Support 1, booting CCPM22N.DSK.
+#
+#     altairsim ccpm22n.toml
+#     -> CompuPro Systems 64K CP/M 2.2N
+#        1 M-Drive/H
+#        FORMATTING MEMORY DRIVE
+#        A>
+#
+# CCPM22N.DSK is an 8" single sided, double density disk (625,920 bytes). Track 0 is
+# single density, 26 sectors of 128 bytes. Tracks 1-76 are double density, 8 sectors of
+# 1024 bytes. The disk has the CP/M system for several CompuPro configurations
+# (CPM*.COM), the Interfacer libraries (COMPUPRO.LIB, ACTIVE.LIB), FORMAT, PIP, ED,
+# ASM, DDT, WordStar (WS.COM) and a READ.ME.
+#
+# THE DISK 1 at C0-C3. Its boot EPROM (routine 4, the default) answers reads at
+# 0000-00FF, loads sectors 1-4 of track 0 by DMA and runs them.
+#
+# THE CONSOLE is UART 0 of an Interfacer I at 00-01.
+#
+# THE SYSTEM SUPPORT 1 at 50-5F is the clock board. Its serial channel is not
+# connected. The 2.2N BIOS writes 80h to port C3 and leaves D7 = 1, which is
+# SPACING, so the board logs one "break" line on each boot.
+#
+# THE M-DRIVE/H at C6-C7 is a 512K RAM disk, drive M:. On the real board, switch
+# S1-1 to S1-7 set the ports to C6 and S1-8 to S1-10 set board number 0. At cold
+# boot the 2.2N BIOS counts the boards and prints "1 M-Drive/H". MFORM formats M:
+# if it has no format, and prints "FORMATTING MEMORY DRIVE". STAT shows a 508K
+# drive. The files on M: stay through a bus RESET. POWER, or a new run of
+# altairsim, loses them.
+
+[machine]
+name    = "ccpm22n"
+startup = ["RUN 0"]
+
+[[board]]
+type     = "8080"
+id       = "cpu0"
+clock_hz = 2000000
+
+[[board]]
+type = "gsio"
+id   = "if1"
+
+  [board.unit.a]
+  profile = "compupro-if2"
+  connect = "console"
+
+  [board.unit.b]
+  data_port     = 02
+  status_port   = 03
+  dav           = 1
+  tbmt          = 0
+  inverter_gate = false
+
+[console]
+strip7out = true
+bsdel     = "bs"
+
+[[board]]
+type = "ss1"
+id   = "ss1"
+base = 50
+
+[[board]]
+type = "disk1"
+id   = "fd0"
+port = C0
+
+  [[board.drive]]
+  unit  = 0
+  mount = "CCPM22N.DSK"
+
+# One M-Drive/H at its standard ports C6-C7.
+[[board]]
+type = "mdriveh"
+id   = "md0"
+
+# 64K of RAM. The boot EPROM shadows 0000-00FF on reads only.
+[[board]]
+type           = "memory"
+id             = "mem0"
+fill           = "random"
+honors_phantom = "read"
+
+  [[board.region]]
+  type = "ram"
+  at   = 0000
+  size = "64K"
