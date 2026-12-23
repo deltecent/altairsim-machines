@@ -1,0 +1,91 @@
+# Jade Double D -- Jade's 20K CP/M 2.2 Release 2 master on an 8" single-density disk.
+#
+#     cd examples/jadedd && altairsim jadedd.toml
+#     -> 20K CP/M 2.2 DDBIOS2
+#        A>
+#
+# THE MACHINE is an 8080 with 56K of RAM, an 88-2SIO console, the Jade Double D disk
+# controller, the DDBOOT PROM and the host bridge. The machine boots at once.
+#
+# THE BOOT. The DDBOOT PROM at F000 copies a small program into the RAM of the Jade
+# Double D and starts the Z80 of that board. The Z80 reads DCM, the disk program of Jade,
+# from track 0. DCM loads CP/M through the memory window. CP/M also uses the console
+# routines of the PROM, and the PROM stays in memory while CP/M runs.
+#
+# THE DISK is Jade's master, serial number 2-187-01961 (259,328 bytes):
+#   track 0       single density
+#   track 1       double density (the CCP and BDOS)
+#   tracks 2-76   single density
+# The Jade Double D gets the layout from the size of the image.
+#
+# THERE IS NO UNDO ON THIS DISK. Drive 0 is read/write. Copy the image, or set
+# `writeprotect = true`, before you test writes.
+
+[machine]
+name    = "jadedd-cpm22"
+startup = ["RUN F000"]
+
+# The processor. `clock_hz = 0` is full speed. For the speed of a real Altair, set 2000000.
+[[board]]
+type     = "8080"
+id       = "cpu0"
+clock_hz = 0
+
+# The console is channel A of an 88-2SIO at port 10. Channel B is not connected.
+[[board]]
+type = "2sio"
+id   = "sio0"
+port = 10
+
+  [board.unit.a]
+  connect = "console"
+  baud    = 9600
+
+  [board.unit.b]
+  connect = "null"
+  baud    = 9600
+
+# The front panel.
+[[board]]
+type = "fp"
+id   = "fp0"
+
+# The Jade Double D at port 43, with its 1K memory window at E000. The Jade software
+# needs these two settings. The board has four 8" drives.
+[[board]]
+type   = "jadedd"
+id     = "fd0"
+port   = 43
+window = E000
+size   = "8"
+
+  [[board.drive]]
+  unit  = 0
+  mount = "JADEDD-CPM22-MASTER-SSSD.DSK"
+
+# The host bridge at ports B0 and B1.
+[[board]]
+type    = "hostbridge"
+id      = "hb0"
+port    = B0
+hostdir = ""
+
+# 56K of RAM at 0000-DFFF, below the window of the Jade Double D. The PROM at F000 is
+# Jade's DDBOOT, changed to use the 88-2SIO at port 10 as the console.
+[[board]]
+type = "memory"
+id   = "mem0"
+fill = "random"
+
+  [[board.region]]
+  type = "ram"
+  at   = 0000
+  size = "56K"
+
+  [[board.region]]
+  type  = "rom"
+  at    = F000
+  mount = "builtin:ddboot-2sio"
+
+[console]
+bsdel = "bs"
