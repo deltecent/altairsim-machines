@@ -1,0 +1,76 @@
+# Sorcim ACT 3.2 on CompuPro CP/M 2.2LD: a Disk 1A, a System Support 1 and a
+# 4 MHz Z80, booting ACT.DSK.
+#
+#     altairsim act.toml
+#     -> 64K CP/M 2.2LD
+#        A>ACT80 ACDEG L=ACDEG
+#
+# THE CONSOLE is the System Support 1 serial channel (2651 at 5C-5F).
+#
+# THE PROCESSOR runs at 4 MHz. `SET cpu0 clock_hz=0` runs it flat out, which
+# makes a large assembly much faster.
+#
+# THE DISK 1A drive 0 is ACT.DSK, a one sided 8" double density disk
+# with the system tracks of CCPM22LD.DSK, the Sorcim ACT files and the
+# host bridge programs R, W and HDIR. To work on other files, mount a
+# second disk as drive 1 (B:). For example, CCPM22LD.DSK has PIP, ED and
+# the 2.2LD CBIOS sources. To mount it, remove the comment signs below.
+#
+# THE HOST BRIDGE at B0-B1 lets R, W and HDIR copy files between the disk
+# and the directory that altairsim started in. R fills the rest of the last
+# record with ^Z, so a host text file arrives with a correct CP/M end.
+# W stops at the ^Z of .ASM, .HEX and .PRN files. For an ACT include
+# file (.ACD) or READ.ME, add the T switch: `W UTIL.ACD T`. Without it, W
+# copies the whole last record, the ^Z included.
+
+[machine]
+name    = "act"
+startup = ["RUN 0"]
+
+[[board]]
+type     = "z80"
+id       = "cpu0"
+clock_hz = 4000000
+
+[[board]]
+type = "ss1"
+id   = "ss1"
+base = 50
+  [board.unit.serial]
+  connect = "console"
+
+[console]
+strip7out = true
+bsdel     = "bs"
+
+# The Disk 1A at its standard base of C0H. Its boot EPROM answers at 0000.
+[[board]]
+type = "disk1a"
+id   = "fd0"
+port = C0
+
+  [[board.drive]]
+  unit  = 0
+  mount = "ACT.DSK"
+
+#  [[board.drive]]
+#  unit  = 1
+#  mount = "CCPM22LD.DSK"
+
+[[board]]
+type    = "hostbridge"
+id      = "hb0"
+port    = B0
+hostdir = ""
+
+# 64K of RAM. The boot EPROM shadows 0000-01FF on reads only.
+[[board]]
+type           = "memory"
+id             = "mem0"
+fill           = "random"
+honors_phantom = "read"
+
+  [[board.region]]
+  type = "ram"
+  at   = 0000
+  size = "64K"

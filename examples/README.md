@@ -31,6 +31,7 @@ Changes:
 | | What it is |
 |---|---|
 | [`cdos/`](cdos/) | **CDOS 2.58**, the CP/M 1.4 work-alike of Cromemco, on a **Cromemco 16FDC** with its own boot PROM, from an 8″ mixed-density diskette (`cdos.toml`). `A.` |
+| [`compupro/`](compupro/) | **CompuPro CP/M 2.2** on a **CompuPro Disk 1** with an **Interfacer I** console: 32K CP/M 2.2K (`ccpm22k.toml`), and 64K CP/M 2.2N with an **M-Drive/H** RAM disk (`ccpm22n.toml`). On a **Disk 1A** with a Z80 and a **System Support 1** console: 64K CP/M 2.2LD (`ccpm22ld.toml`), and Sorcim's **ACT** assembler with the host bridge (`act.toml`). `A>` |
 | [`cpnet/`](cpnet/) | **CP/NET 1.2** on two Altairs with **88-DCDD** 8″ floppies, joined by port B of each **88-2SIO**: an **MP/M II** server (`server.toml`, or `server-ss1.toml` with a CompuPro **System Support 1** in place of the 88-VI/RTC) and a **CP/M 2.2** requester (`requester.toml`) whose drive B: is drive A: of the server. Start the server first. `0A>` on the server, `A>` on the requester. |
 | [`diskbasic/`](diskbasic/) | **Altair Disk Extended BASIC 4.1** on an **88-DCDD** 8″ floppy, loaded by the DBL boot PROM (`diskbasic.toml`). `OK` |
 | [`fdcplus/`](fdcplus/) | **CP/M 2.2b** on an **FDC+**: from a serial drive server (`fdcplus-type7.toml`) or on the FDC+'s 1.5 MB floppy (`fdcplus-type5.toml`). |
