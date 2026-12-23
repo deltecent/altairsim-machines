@@ -8,6 +8,8 @@ cd examples/cadzilla
 altairsim drawdemo.toml
 ```
 
+This example needs altairsim 1.5.0 or later. An older version draws some of the patterns wrong.
+
 The machine boots itself to the CP/M prompt. Type `DRAWDEMO`:
 
 ```
@@ -70,6 +72,11 @@ at the monitor with `SET cpu0 clock_hz=2000000` and `SET cad0 draw_rate=real`.
 | 20 | | The color modes (COL), line styles and pattern zoom |
 | 21 | | The area modes (AREA): clip, hole and stop |
 
+The ACRTC keeps only four of the places that a `PAINT` must come back to. It gives the others to
+the program through its read FIFO, and the `PAINT` does not end until the program reads them. The
+last `PAINT` on screen 16 gives nine. drawdemo reads them and paints again from each one. The code
+is `FILL` in `DRAWDEMO.ASM`.
+
 ## The machine
 
 `drawdemo.toml` is the built-in `cadzilla` machine with the parts that CP/M needs added:
@@ -84,13 +91,13 @@ at the monitor with `SET cpu0 clock_hz=2000000` and `SET cad0 draw_rate=real`.
 ## The disk
 
 `cpm22b23-56k-drawdemo.dsk` is the CP/M 2.2b v2.3 56K system disk, changed to make
-room for drawdemo. That disk had 18K free, and `DRAWDEMO.COM` is 18K. These files were
+room for drawdemo. That disk had 18K free, and `DRAWDEMO.COM` takes 20K. These files were
 removed:
 
 - `MBASIC.COM`
 - the BASIC programs that need it: `LUNAR.BAS`, `STARINS.BAS`, `STARTRK.BAS` and `TICTAK.BAS`
 
-The disk now has `DRAWDEMO.COM` and 60K free. All the other programs are still on it: `ASM`,
+The disk now has `DRAWDEMO.COM` and 56K free. All the other programs are still on it: `ASM`,
 `LOAD`, `DDT`, `M80`, `L80`, `ED`, `PIP` and the host-bridge utilities `R`, `W` and `HDIR`.
 
 Drive 0 is read/write, as on a real machine. Nothing restores the disk after CP/M writes to it.
