@@ -17,14 +17,18 @@ altairsim mitstapes.toml
 
 These machines need the [altairsim](https://github.com/deltecent/altairsim) simulator.
 
-## What's new in 1.4.1
+## What's new in 1.5.0
+
+New machines:
+
+- [`compupro/`](compupro/): **CompuPro CP/M 2.2** on a **Disk 1** or a **Disk 1A**, and the Sorcim **ACT** assemblers.
+- [`jadedd/`](jadedd/): **CP/M 2.2** on a **Jade Double D**, a floppy controller with its own Z80.
+- [`poly8813/`](poly8813/): **Exec 96**, the disk system of the PolyMorphic **System 88**, on a **PolyMorphic Systems 8813**.
 
 Changes:
 
-- These examples need altairsim 1.4.1 or later. The built-in `default` machine now has 64K of RAM, and the DBL boot PROM is on its own board, `prom0`.
-- `hdsk/`: the HDBL boot PROM is on `prom0`, beside the DBL PROM.
-- `mpm2/` and `cpnet/`: the MP/M II servers use the 64K of RAM of the `default` machine.
-- `vg/` and `sdsys/`: the files of the Vector Graphic MZ machines and of the SBC-200 video machines now list all of their boards. The built-in `vgmz` and `sbc200v` machines are no longer in altairsim.
+- These examples need altairsim 1.5.0 or later.
+- `cadzilla/`: the drawing demo runs to its last screen on altairsim 1.5.0. It also uses the 1024x768 timing measured on a real board.
 
 ## Disk systems
 
