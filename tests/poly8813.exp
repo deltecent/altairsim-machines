@@ -1,0 +1,84 @@
+#!/usr/bin/expect -f
+# Start a PolyMorphic 8813 machine, type at Exec, and wait for each answer on the video screen.
+#
+# usage: expect -f poly8813.exp <altairsim> <machine.toml> [<keys> <text>]...
+#
+# The screen is the 1K of video RAM at 1800, so nothing that Exec prints reaches the terminal. Each
+# wait polls: ATTN (^E) stops the machine, DUMP reads the screen, and RUN sends it on. The guest
+# sets bit 7 of each character, so DUMP does not show the text, and this script decodes the hex.
+#
+# The script waits for the $ prompt, then types each <keys> and waits for its <text>. The screen is
+# its 16 lines, each with no trailing spaces, with no empty lines at the end, and then <END>. So
+# "\n$<END>" is the prompt with nothing after it. \r and \n in the arguments are CR and LF.
+set exe  [lindex $argv 0]
+set toml [lindex $argv 1]
+set steps [concat [list "" {\n$<END>}] [lrange $argv 2 end]]
+set secs 60
+set timeout 30
+match_max -d 100000
+log_user 0
+
+proc fail {why} {
+    global toml
+    puts "FAIL: $toml: $why"
+    exit 1
+}
+
+proc expect_text {text why} {
+    expect {
+        -ex $text {}
+        eof       { fail "the machine ended: $why" }
+        timeout   { fail $why }
+    }
+}
+
+# read_screen -- stop the machine, decode the video RAM, and start the machine again.
+proc read_screen {} {
+    send "\005"
+    expect_text "altairsim> " "ATTN did not return to the monitor"
+    send "DUMP 1800-1BFF WIDTH=64\r"
+    expect {
+        -re {1BC0  .*altairsim> } { set dump $expect_out(buffer) }
+        eof     { fail "the machine ended at the monitor" }
+        timeout { fail "DUMP did not answer" }
+    }
+    send "RUN\r"
+    expect_text "console -- " "RUN did not start the machine again"
+    set screen ""
+    foreach row [split $dump "\n"] {
+        if {![regexp {^\s*1[89AB][048C]0  ((?:[0-9A-F]{2}[ -]+){64})} $row -> bytes]} continue
+        set line ""
+        foreach hex [regexp -all -inline {[0-9A-F]{2}} $bytes] {
+            scan $hex %x c
+            set c [expr {$c & 127}]
+            append line [expr {$c < 32 || $c == 127 ? " " : [format %c $c]}]
+        }
+        append screen "\n[string trimright $line]"
+    }
+    return "[string trimright $screen]<END>"
+}
+
+spawn $exe $toml -i
+expect_text "console -- " "never reached the guest console"
+
+foreach {keys want} $steps {
+    set keys [string map {\\r \r} $keys]
+    set want [string map {\\n \n} $want]
+    if {$keys ne ""} { send -- $keys }
+    set end [expr {[clock seconds] + $secs}]
+    while {1} {
+        after 500
+        set screen [read_screen]
+        if {[string first $want $screen] >= 0} break
+        if {[clock seconds] >= $end} {
+            puts "--- last screen ---$screen"
+            fail "'$want' never reached the screen in $secs s"
+        }
+    }
+}
+send "\005"
+expect_text "altairsim> " "ATTN did not return to the monitor"
+send "QUIT\r"
+expect eof
+puts "OK: $toml"
+exit 0

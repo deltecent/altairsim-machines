@@ -1,0 +1,36 @@
+# Exec 96 in drive 1 and the sources of the PolyMorphic 8.1 PROMs in drive 2.
+#
+#     altairsim proms81.toml
+#
+#     R13.TX   PROM 035113 at 0000, monitor 8.1
+#     R14.TX   PROM 035114 at 0400, the first part of the disk ROM 8.1
+#     R15.TX   PROM 035115 at 0800, the second part of the disk ROM 8.1
+#
+# Assemble one at the $ prompt, and answer N, N, N:
+#
+#     Asmb <2>R13.TX,<2>R13.GO
+#
+# Each .GO is the same, byte for byte, as its PROM.
+#
+# The assembler writes the .GO file to PROMS81.PM. Copy the directory first if you want to keep
+# the original.
+
+[machine]
+name = "proms81"
+base = "poly8813"
+
+[console]
+bsdel = "del"
+
+[[board]]
+id = "cpu0"
+clock_hz = 0
+
+[[board]]
+id = "sd0"
+  [[board.drive]]
+  unit  = 0
+  mount = "EXEC961.PM"
+  [[board.drive]]
+  unit  = 1
+  mount = "PROMS81.PM"

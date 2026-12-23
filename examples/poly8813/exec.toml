@@ -1,0 +1,45 @@
+# System 88 Exec, version 96, on a PolyMorphic Systems 8813.
+#
+#     altairsim exec.toml
+#
+# The disk ROM boots the disk in drive 1, and Exec prints its $ prompt in the video window.
+# Type there:
+#
+#     LIST              <- the files on the disk. At a full screen, press a key for more
+#     BASIC             <- PolyMorphic BASIC
+#     LIST <2>          <- the files in drive 2: the host bridge tools R, W, HDIR and SIMCLK
+#     <2>HDIR           <- the files in the directory where you started altairsim
+#
+# `poly8813` is built in to altairsim: the processor board with monitor 4.0 and the disk ROMs 7.5,
+# 56K of RAM, the video board at 1800 and the single-density disk controller. This file adds the
+# two disks and runs the machine flat out. The machine starts by itself.
+#
+# Exec writes to these disks. Copy the directory first if you want to keep the originals.
+
+[machine]
+name = "exec"
+base = "poly8813"
+
+# Exec deletes a character with DEL (7F). The Backspace key sends BS (08), which Exec ignores.
+[console]
+bsdel = "del"
+
+[[board]]
+id = "cpu0"
+clock_hz = 0
+
+[[board]]
+id = "sd0"
+
+  [[board.drive]]
+  unit  = 0
+  mount = "EXEC961.PM"
+
+  [[board.drive]]
+  unit  = 1
+  mount = "HOSTBRIDGE.PM"
+
+[[board]]
+id = "hb0"
+type = "hostbridge"
+
