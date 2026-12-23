@@ -1,0 +1,42 @@
+# System 88 Exec, version 96, from a 5.25" double density disk, on the built-in poly8813dd machine.
+#
+#     altairsim exec-dd.toml
+#
+# The disk ROM boots the disk in drive 1, and Exec prints its $ prompt in the video window.
+# Type there:
+#
+#     LIST              <- the files on the disk: 1400 sectors, 1038 of them free
+#
+# poly8813dd is the 8813 with double density: monitor 8.1 and the disk ROMs 8.1, 56K of RAM, the
+# video board at 1800 and the 5.25" double density disk controller (`polydd`). This file adds the
+# disk, and runs the machine flat out.
+#
+# EXEC961DD.PM holds the files of EXEC961.PM, and the host bridge tools R, W, HDIR and SIMCLK.
+# The tools are in drive 1 here, so type HDIR with no drive number.
+#
+# Exec writes to this disk. Copy EXEC961DD.PM first if you want to keep the original.
+
+[machine]
+name = "exec-dd"
+base = "poly8813dd"
+
+# Exec deletes a character with DEL (7F). The Backspace key sends BS (08), which Exec ignores.
+[console]
+bsdel = "del"
+
+# The machine runs as fast as the computer can. Remove this to run at the real 1.8432 MHz.
+[[board]]
+id       = "cpu0"
+clock_hz = 0
+
+[[board]]
+id = "dd0"
+
+  [[board.drive]]
+  unit  = 0
+  mount = "EXEC961DD.PM"
+
+[[board]]
+id = "hb0"
+type = "hostbridge"
+
