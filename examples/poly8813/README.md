@@ -4,12 +4,14 @@ These machines run **Exec 96**, the disk system of the PolyMorphic Systems **Sys
 **8813**. The 8813 has an 8080 processor, a video board, a keyboard and 5.25" floppy drives.
 
 You need altairsim 1.5.0 or later. The `poly8813` and `poly8813dd` machines are built in to it, with
-their ROMs. The machine files here add the disks.
+their ROMs. The machine files here add the disks. `exec-ssdd.toml` needs a later version than 1.5.0,
+because 1.5.0 does not have the `sides` setting.
 
 | Machine file | Drive 1 | Drive 2 | Disk controller | ROMs |
 |---|---|---|---|---|
 | `exec.toml` | `EXEC961.PM` | `HOSTBRIDGE.PM` | Single density | Monitor 4.0, disk ROMs 7.5 |
-| `exec-dd.toml` | `EXEC961DD.PM` | Empty | Double density | Monitor 8.1, disk ROMs 8.1 |
+| `exec-dsdd.toml` | `EXEC961DSDD.PM` | Empty | Double density, two sides | Monitor 8.1, disk ROMs 8.1 |
+| `exec-ssdd.toml` | `EXEC961SSDD.PM` | Empty | Double density, one side | Monitor 8.1, disk ROMs 8.1 |
 | `proms81.toml` | `EXEC961.PM` | `PROMS81.PM` | Single density | Monitor 4.0, disk ROMs 7.5 |
 
 Each machine has 56K of RAM and runs flat out.
@@ -72,10 +74,10 @@ have this board. The programs read and write the directory where you started alt
 | `SIMCLK` | Shows the clock rate |
 
 With `exec.toml`, the programs are in drive 2. Type the drive number first: `<2>HDIR`. With
-`exec-dd.toml`, the programs are in drive 1. Type `HDIR`.
+`exec-dsdd.toml` or `exec-ssdd.toml`, the programs are in drive 1. Type `HDIR`.
 
 `EXEC961.PM` has only 8 free sectors. With `exec.toml`, put a new file in drive 2:
-`<2>R notes.txt <2>`. The double density disk has 1038 free sectors.
+`<2>R notes.txt <2>`. `EXEC961DSDD.PM` has 1038 free sectors, and `EXEC961SSDD.PM` has 338.
 
 `R` cuts the extension to two letters and changes it to upper case. `W` shows what it copied:
 
@@ -89,7 +91,7 @@ $
 ## Assemble the 8.1 PROMs
 
 `PROMS81.PM` holds the sources of the three version 8.1 PROMs. These are the ROMs of the
-`exec-dd.toml` machine.
+double density machines.
 
 | Source | PROM | Address | Contents |
 |---|---|---|---|
@@ -121,12 +123,17 @@ assemble in the same way.
 | Disk | Size | Contents |
 |---|---|---|
 | `EXEC961.PM` | 89,600 bytes | Exec 96, BASIC, the MACRO-88 assembler and the PolyMorphic tools. 31 files. |
-| `EXEC961DD.PM` | 358,400 bytes | The files of `EXEC961.PM` and the four host bridge programs. 35 files. |
+| `EXEC961DSDD.PM` | 358,400 bytes | The files of `EXEC961.PM` and the four host bridge programs. 35 files. |
+| `EXEC961SSDD.PM` | 179,200 bytes | The same 35 files as `EXEC961DSDD.PM`, on a one-sided disk. |
 | `HOSTBRIDGE.PM` | 89,600 bytes | The four host bridge programs: `R`, `W`, `HDIR` and `SIMCLK`. |
 | `PROMS81.PM` | 89,600 bytes | The sources `R13.TX`, `R14.TX` and `R15.TX`. |
 
 A single density disk has one side, 35 tracks and 10 sectors of 256 bytes on each track. A double
-density disk has two sides and holds 1,400 sectors of 256 bytes.
+density disk has 35 tracks and 20 sectors of 256 bytes on each track of a side. `EXEC961DSDD.PM` has
+two sides and 1,400 sectors. `EXEC961SSDD.PM` has one side and 700 sectors.
+
+The double density controller has a strap for the number of sides. `sides = "1"` in `exec-ssdd.toml`
+sets it for one-sided drives.
 
 ## Notes
 
