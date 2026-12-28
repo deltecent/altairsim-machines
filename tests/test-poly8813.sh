@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# poly8813/ runs the System 88 Exec on a PolyMorphic Systems 8813, three machines.
+# poly8813/ runs the System 88 Exec on a PolyMorphic Systems 8813, four machines.
 #
 # The screen is the video RAM at 1800, so nothing that Exec prints reaches the terminal.
 # poly8813.exp types at Exec and reads the screen with DUMP. It needs expect. Each text checked here
 # comes from the guest, and not from the echo of the keys.
 #
 # exec      single density: LIST of both drives, HDIR through the host bridge, BASIC
-# exec-dd   double density: LIST, HDIR
+# exec-dsdd double density, two sides: LIST, HDIR
+# exec-ssdd double density, one side: LIST, HDIR
 # proms81   MACRO-88 assembles R13.TX and writes R13.GO
 #
 # The machines run at the same time, each on its own copy of the directory.
@@ -43,9 +44,15 @@ start exec poly8813 exec.toml \
   ''           "SIMCLK.GO$list_end" \
   '<2>HDIR\r'  "files.$prompt" \
   'BASIC\r'    'System 88 BASIC C04'
-start exec-dd poly8813 exec-dd.toml \
+start exec-dsdd poly8813 exec-dsdd.toml \
   'LIST\r'     '35 files on it' \
   ''           '0 deleted, 1038 sectors free' \
+  ''           '\n.<END>' \
+  ' '          "SIMCLK.GO$list_end" \
+  'HDIR\r'     "files.$prompt"
+start exec-ssdd poly8813 exec-ssdd.toml \
+  'LIST\r'     '35 files on it' \
+  ''           '0 deleted, 338 sectors free' \
   ''           '\n.<END>' \
   ' '          "SIMCLK.GO$list_end" \
   'HDIR\r'     "files.$prompt"
